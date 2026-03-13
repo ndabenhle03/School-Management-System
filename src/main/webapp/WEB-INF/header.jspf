@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniLMS - ${param.title}</title>
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="${sessionScope.user.role == 'LECTURER' ? 'marking' : 'assignments'}" class="navbar-logo">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z"></path>
+                    <path d="M2 17L12 22L22 17"></path>
+                    <path d="M2 12L12 17L22 12"></path>
+                </svg>
+                MiniLMS
+            </a>
+            <ul class="nav-menu">
+                <c:choose>
+                    <c:when test="${sessionScope.user.role == 'STUDENT'}">
+                        <li class="nav-item">
+                            <a href="assignments" class="nav-link ${param.activePage == 'assignments' ? 'active' : ''}">Assignments</a>
+                        </li>
+                   
+                        <li class="nav-item">
+                            <a href="profile" class="nav-link ${param.activePage == 'profile' ? 'active' : ''}">Profile</a>
+                        </li>
+                    </c:when>
+                    <!-- <c:when test="${sessionScope.user.role == 'LECTURER'}">
+                         <li class="nav-item">
+                            <a href="marking" class="nav-link ${param.activePage == 'marking' ? 'active' : ''}">Marking Dashboard</a>
+                        </li>
+                    </c:when>-->
+                </c:choose>
+                <li class="nav-item">
+                     <form action="logout" method="post" style="display: inline;">
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>

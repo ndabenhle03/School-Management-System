@@ -1,0 +1,20 @@
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                // Add a staggered delay based on the element's index
+                entry.target.style.transitionDelay = `${index * 100}ms`;
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // Optional: stop observing once visible
+            }
+        });
+    }, {
+        threshold: 0.1 // Trigger when 10% of the element is visible
+    });
+
+    // Animate assignment cards and table rows
+    const elementsToAnimate = document.querySelectorAll('.assignment-card, .task-card, .data-table tbody tr');
+    elementsToAnimate.forEach(el => observer.observe(el));
+});
+</script>
