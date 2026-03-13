@@ -1,3 +1,6 @@
-db.php 
-config.php 
-vendor/ 
+build/ 
+dist/ 
+nbproject/private/ 
+*.class 
+*.war 
+*.ear 
